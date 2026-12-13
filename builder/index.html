@@ -210,10 +210,15 @@ mark.ph{background:#fff;color:var(--coral-d);border-bottom:2.5px dashed var(--co
 .stepper button.current{border-color:var(--coral);color:var(--ink);font-weight:700}
 .stepper button.current .dot{background:var(--coral);color:#fff}
 .stepper button.done .dot{background:#9ADBC9}
-#st1,#st2,#st3,#out,#gradeWrap,#subjWrap,#fieldsWrap{scroll-margin-top:calc(var(--stp,64px) + 14px)}
+#st1,#st2,#st3,#out,#gradeWrap,#subjWrap{scroll-margin-top:calc(var(--stp,64px) + 14px)}
 .next{margin-top:16px;display:block;width:100%}
 .gflash{animation:gflash 1.7s ease-out}
 .fields.gflash,#gradeWrap.gflash,#subjWrap.gflash{border-radius:20px}
+.needs{background:#FFF6E3;border:2px dashed #F2C14E;border-radius:18px;padding:12px 14px 14px;margin:4px 0 14px}
+.needs[hidden]{display:none}
+.needs-t{margin:0 0 4px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.needs .fields{margin-top:6px}
+.needs .fields>div[hidden]{display:none}
 @keyframes gflash{0%,35%{box-shadow:0 0 0 5px rgba(232,101,74,.5),0 7px 0 var(--shadow)}100%{box-shadow:0 0 0 0 rgba(232,101,74,0),0 7px 0 var(--shadow)}}
 .btn.pulse{animation:cpulse .9s ease-out 2}
 @keyframes cpulse{50%{box-shadow:0 0 0 12px rgba(232,101,74,.25),0 5px 0 var(--coral-d);transform:scale(1.04)}}
@@ -230,8 +235,8 @@ mark.ph{background:#fff;color:var(--coral-d);border-bottom:2.5px dashed var(--co
  #st3,.out{position:sticky;top:calc(var(--stp,64px) + 12px);max-height:calc(100vh - var(--stp,64px) - 24px);overflow:auto;scrollbar-width:thin}
  #st1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:44px;align-items:start;padding:22px 28px 24px}
  #st1>h2,#st1>p:first-of-type{grid-column:1/-1}
- #st1>#roles{grid-column:1;grid-row:3/span 6}
- #st1>#gradeWrap,#st1>#subjWrap,#st1>#fieldsWrap,#st1>p:last-of-type,#st1>.next{grid-column:2}
+ #st1>#roles{grid-column:1;grid-row:3/span 3}
+ #st1>#gradeWrap,#st1>#subjWrap,#st1>.next{grid-column:2}
  #st1>#gradeWrap .lab{margin-top:0}
  #st1>.next{width:auto;justify-self:start;padding-inline:28px}
  .role img{width:clamp(72px,6vw,104px)}
@@ -258,12 +263,6 @@ mark.ph{background:#fff;color:var(--coral-d);border-bottom:2.5px dashed var(--co
   <div class="roles" id="roles" role="group" aria-label="身分"></div>
   <div id="gradeWrap"><span class="lab">年級（選填）</span><div class="pills" id="grades" role="group" aria-label="年級"></div></div>
   <div id="subjWrap"><span class="lab">任教科目（選填，會多出該科專屬情境）</span><div class="pills" id="subjects" role="group" aria-label="科目"></div></div>
-  <div class="fields" id="fieldsWrap">
-   <div><label for="f-topic">單元或主題</label><input type="text" id="f-topic" placeholder="例如：水資源、分數加減" autocomplete="off"></div>
-   <div><label for="f-size">人數</label><input type="text" id="f-size" inputmode="numeric" placeholder="例如：28" autocomplete="off"></div>
-   <div><label for="f-budget">預算（元）</label><input type="text" id="f-budget" inputmode="numeric" placeholder="例如：500" autocomplete="off"></div>
-  </div>
-  <p class="hint" style="margin-top:10px">填了就會自動換進指令裡有【　】框起來的地方；沒填的，複製前小絨會提醒你。</p>
   <button type="button" class="btn next" data-go="st2">下一步：挑情境 ↓</button>
  </section>
 
@@ -277,6 +276,14 @@ mark.ph{background:#fff;color:var(--coral-d);border-bottom:2.5px dashed var(--co
  <section class="step" id="st3" aria-labelledby="h2">
   <h2 id="h2"><span class="num">3</span>四塊積木，想改就改</h2>
   <p class="hint">直接在框裡改字，或點下面的小按鈕加上一個條件（再點一次就拿掉）。</p>
+  <div class="needs" id="fieldsWrap" hidden>
+   <p class="needs-t">🧸 這個情境要補的資料（填了會自動換進指令）</p>
+   <div class="fields">
+    <div data-k="topic"><label for="f-topic">單元或主題</label><input type="text" id="f-topic" placeholder="例如：水資源、分數加減" autocomplete="off"></div>
+    <div data-k="size"><label for="f-size">人數</label><input type="text" id="f-size" inputmode="numeric" placeholder="例如：28" autocomplete="off"></div>
+    <div data-k="budget"><label for="f-budget">預算（元）</label><input type="text" id="f-budget" inputmode="numeric" placeholder="例如：500" autocomplete="off"></div>
+   </div>
+  </div>
   <div id="parts"></div>
   <button type="button" class="btn next" id="next3">下一步：看我的指令 ↓</button>
  </section>
@@ -463,7 +470,18 @@ function renderScenes(){
  else if(S.role==="sp"&&!S.subject&&!q.trim())html+='<p class="none">選了任教科目，會多出該科專屬的情境（例如自然的小實驗、體育課流程）。</p>';
  $("scenes").innerHTML=html;
 }
+function renderNeeds(){
+ const raw=PARTS.map(p=>String(S.b[p.k]||"")).join("\n");
+ let n=0;
+ document.querySelectorAll("#fieldsWrap .fields>div").forEach(d=>{
+  const k=d.dataset.k,name={topic:"主題",size:"人數",budget:"預算"}[k];
+  const need=raw.includes("【"+name+"】")||!!String(S[k]||"").trim()||document.activeElement===d.querySelector("input");
+  d.hidden=!need;if(need)n++;
+ });
+ $("fieldsWrap").hidden=!n;
+}
 function renderParts(){
+ renderNeeds();
  PARTS.forEach(p=>{
   const ta=$("ta-"+p.k);
   if(document.activeElement!==ta){ta.value=resolve(S.b[p.k]);}
@@ -575,7 +593,7 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!
 $("next3").onclick=()=>{F.p3=true;guideTo($("out"),true);ring($("copy"),"pulse");tell("看起來不錯！按「複製指令」，貼給 Muse 吧。");renderStepper()};
 addEventListener("scroll",()=>requestAnimationFrame(renderStepper),{passive:true});
 addEventListener("resize",()=>{syncStp();renderStepper()});
-function toFields(){const f=$("fieldsWrap");guideTo(f);if(matchMedia("(pointer:fine)").matches)$("f-topic").focus({preventScroll:true})}
+function toFields(){guideTo($("st2"),true)}
 $("roles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.role=b.dataset.role;if(S.role!=="sp")S.subject="";S.scene=-1;q="";$("q").value="";flashUntil=0;renderAll();boing();F.p1=true;if(S.role==="lf")toFields();else guideTo($("gradeWrap"))});
 $("grades").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.grade=S.grade===b.dataset.grade?"":b.dataset.grade;renderAll();if(S.grade){F.p1=true;if(S.role==="sp"&&!S.subject)guideTo($("subjWrap"));else toFields()}});
 $("subjects").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.subject=S.subject===b.dataset.subj?"":b.dataset.subj;S.scene=-1;renderAll();if(S.subject){F.p1=true;toFields()}});
