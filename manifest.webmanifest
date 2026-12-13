@@ -1,0 +1,37 @@
+{
+  "name": "讓 AI 助理幫老師跑腿｜Muse 入門實作研習",
+  "short_name": "Muse 研習",
+  "description": "石門國小阿凱老師的 Muse 入門實作研習簡報：帶老師註冊、學會下指令的公式、做出日常情境，並認識使用的安全界線。手機和平板有專門的閱讀版。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF3E4",
+  "theme_color": "#FFD9C7",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

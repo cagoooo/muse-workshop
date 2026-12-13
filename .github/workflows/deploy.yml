@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site 📦
+        run: |
+          mkdir -p _site/builder
+          cp index.html sw.js sw-register.js manifest.webmanifest version.json _site/
+          cp favicon.svg favicon.ico apple-touch-icon.png og-image.jpg _site/
+          cp icon-192.png icon-512.png icon-192-maskable.png icon-512-maskable.png _site/
+          cp builder/index.html builder/sw.js builder/sw-register.js builder/manifest.webmanifest builder/version.json _site/builder/
+          cp builder/favicon.svg builder/og-image.jpg _site/builder/
+
+      - name: Stamp version 🔖
+        # 版本號用「提交時間＋提交雜湊」：同一個提交重跑部署，版本不變，不會被誤判成新版而一再提示更新
+        run: python3 .github/stamp_version.py _site "$(TZ=Asia/Taipei date -d "@$(git log -1 --format=%ct)" +%Y.%m.%d-%H%M)-${GITHUB_SHA::7}"
+
+      - name: Check leftovers 🔍
+        run: |
+          if grep -rl "__BUILD_VERSION__" _site; then echo "還有沒蓋章的檔案"; exit 1; fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
