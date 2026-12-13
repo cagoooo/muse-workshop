@@ -372,6 +372,26 @@ html.reader-on #reader{display:block}
 #thanks .credit{margin-top:56px;font-size:30px;color:#7A6252}
 #thanks .credit a{color:inherit;text-decoration:none;border-bottom:3px dotted currentColor;font-weight:700}
 .rd-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;background:#4A3426;color:#FFF6EA;font:15px "Noto Sans TC",sans-serif;padding:10px 18px;border-radius:999px;max-width:92vw;text-align:center}
+
+.nb{white-space:nowrap}
+.rd-sch{display:inline-block}
+html.reader-on p,html.reader-on li,html.reader-on small,html.reader-on span{text-wrap:pretty}
+@media (max-width:560px){.rd-sch{display:block;margin-top:4px}.rd-dot{display:none}}
+
+/* ===== 指令組合器小圖示：每一頁都在，隨時可以跳過去 ===== */
+#bld-fab{position:fixed;z-index:45;left:22px;top:22px;display:flex;align-items:center;height:58px;min-width:58px;border-radius:999px;background:#FFFDF8;border:3px solid #E3CBA5;box-shadow:0 5px 0 #E3CBA5,0 12px 22px rgba(120,80,40,.18);text-decoration:none;color:#4A3426;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .2s}
+#bld-fab svg{width:52px;height:52px;flex:none;display:block}
+#bld-fab .t{max-width:0;opacity:0;white-space:nowrap;font:700 17px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:max-width .25s,opacity .2s,padding .25s}
+#bld-fab:hover,#bld-fab:focus-visible,#bld-fab.peek{border-color:#E8654A}
+#bld-fab:hover .t,#bld-fab:focus-visible .t,#bld-fab.peek .t{max-width:170px;opacity:1;padding-right:18px}
+#bld-fab:hover{transform:translateY(-2px)}
+#bld-fab:active{transform:translateY(3px);box-shadow:0 1px 0 #E3CBA5}
+#bld-fab:focus-visible{outline:3px solid #2D7FF9;outline-offset:3px}
+html:not(.reader-on) .rd-fab{left:96px;top:30px}
+html.reader-on #bld-fab{left:auto;top:auto;right:14px;bottom:max(18px,env(safe-area-inset-bottom));height:54px;min-width:54px}
+html.reader-on #bld-fab svg{width:48px;height:48px}
+@media print{#bld-fab{display:none}}
+@media (prefers-reduced-motion:reduce){#bld-fab,#bld-fab .t{transition:none}}
 </style>
 </head>
 <body>
@@ -1005,7 +1025,7 @@ addEventListener('keydown',e=>{
  else if(e.key==='n'||e.key==='N')notes.style.display=notes.style.display==='block'?'none':'block';
  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
 });
-document.addEventListener('click',e=>{if(document.documentElement.classList.contains('reader-on')||e.target.closest('#notes,a,#sw-update-bar,.rd-fab'))return;(e.clientX>innerWidth/3?next:prev)();});
+document.addEventListener('click',e=>{if(document.documentElement.classList.contains('reader-on')||e.target.closest('#notes,a,#sw-update-bar,.rd-fab,#bld-fab'))return;(e.clientX>innerWidth/3?next:prev)();});
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;if(document.documentElement.classList.contains('reader-on')){tx=null;return;}const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
 addEventListener('resize',fit);fit();
@@ -1013,6 +1033,7 @@ const h=parseInt(location.hash.slice(1));show(h>0?h-1:0);
 window.__deck={show:show,cur:()=>i,count:S.length};
 })();
 </script>
+<a id="bld-fab" href="builder/" target="_blank" rel="noopener noreferrer" title="Muse 指令組合器（新分頁開啟）" aria-label="開啟 Muse 指令組合器（新分頁）"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#FFF1E6"/><rect x="10" y="10" width="14" height="14" rx="4.5" fill="#FFD66B"/><rect x="28" y="10" width="14" height="14" rx="4.5" fill="#9ADBC9"/><rect x="10" y="28" width="14" height="14" rx="4.5" fill="#FFAE91"/><rect x="28" y="28" width="14" height="14" rx="4.5" fill="#C9BCFF"/><circle cx="17" cy="17" r="1.6" fill="#4A3426"/><circle cx="35" cy="17" r="1.6" fill="#4A3426"/></svg><span class="t">指令組合器</span></a><script>(function(){var f=document.getElementById("bld-fab");if(!f)return;f.classList.add("peek");setTimeout(function(){f.classList.remove("peek")},4500)})();</script>
 <script>
 /* 手機／平板閱讀版：把每張投影片轉成直式文章。直向或窄螢幕自動切換，按 R 或左上角按鈕可手動切換。 */
 (function () {
@@ -1026,10 +1047,10 @@ window.__deck={show:show,cur:()=>i,count:S.length};
   function inl(el) {
     var o = '';
     el.childNodes.forEach(function (n) {
-      if (n.nodeType === 3) { o += esc(n.nodeValue.replace(/\s+/g, ' ')); return; }
+      if (n.nodeType === 3) { o += esc(n.nodeValue.replace(/\s+/g, ' ')).replace(/\d{1,2}:\d{2}[-–]\d{1,2}:\d{2}/g, '<span class="nb">$&</span>'); return; }
       if (n.nodeType !== 1) return;
       var t = n.tagName.toUpperCase();
-      if (t === 'BR') o += '<br>';
+      if (t === 'BR') o += /[、，]$/.test(o) ? ' ' : '<br>';
       else if (t === 'A') o += '<a href="' + esc(n.getAttribute('href') || '#') + '" target="_blank" rel="noopener noreferrer">' + inl(n) + '</a>';
       else if (t === 'SVG' || t === 'IFRAME' || t === 'SCRIPT' || t === 'STYLE') o += '';
       else if (t === 'B' || t === 'STRONG') o += '<b>' + inl(n) + '</b>';
@@ -1111,7 +1132,7 @@ window.__deck={show:show,cur:()=>i,count:S.length};
       '<header class="rd-top"><img src="favicon.svg" alt=""><select id="rd-jump" aria-label="跳到第幾張">' + opts + '</select>' +
       '<button type="button" class="rd-btn" id="rd-switch" title="切換成投影片（鍵盤 R）">投影片</button></header>' +
       '<main class="rd-wrap">' + cards + '</main>' +
-      '<footer class="rd-foot">Made with ❤️ by <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</footer>';
+      '<footer class="rd-foot">Made with ❤️ by <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a><span class="rd-sch"><span class="rd-dot">・</span>桃園市龍潭區石門國民小學</span></footer>';
     document.body.appendChild(reader);
     reader.querySelector('#rd-jump').addEventListener('change', function (e) {
       var a = reader.querySelector('[data-i="' + e.target.value + '"]');
