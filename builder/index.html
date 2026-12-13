@@ -89,6 +89,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:18px var(--gut) 70px;display:gr
 .pills button[aria-pressed=true]{background:var(--goal);border-color:#E8B23B;font-weight:700;box-shadow:0 3px 0 #E8B23B}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .opts button[aria-pressed=true]{border-color:rgba(74,52,38,.35);font-weight:700}
+.opts[hidden],.more[hidden]{display:none}
+.more{margin-top:10px}
+.more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:2.5px dashed var(--stitch);background:transparent;color:var(--soft);font-size:15px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{background:#fff}
+.more[open]>summary{margin-bottom:2px}
 
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
 .fields label{display:block;font-size:14px;color:var(--soft);font-weight:700}
@@ -341,11 +347,13 @@ const PARTS=[
  {k:"limit",name:"限制",hint:"先說好哪些事它不能自己決定，這塊最重要",c:"var(--limit)",label:"限制"},
  {k:"sched",name:"加碼：定時自動做",hint:"選填。交代一次，到時間它自己跑（搭配 Gmail、行事曆最好用）",c:"var(--sched)",label:"時間"}
 ];
+/* 選項格式：[文字, 適用身分, 情境關鍵字]；關鍵字空白＝每個情境都適用。
+   情境關鍵字是從所選情境的文字自動判斷（見 sceneTags），符合的放在前面，其餘收進「更多選項」。 */
 const CH={
- range:["國小【年級】","全班【人數】人","時間 20 分鐘","預算【預算】元以內","只根據我上傳的檔案","只看過去 7 天","只看收件匣","只看今天和明天的行事曆","近三年的中文資料","不需要特別器材","分成基礎、進階兩個層次"],
- fmt:["表格呈現","條列 5 點，每點一句話","用 3 行寫重點，再列出截止日期","流程表：時間、活動、需要的材料","附答案和簡單解說","給我 3 個不同版本","約 300 字，語氣親切","每項附來源網址","最後附一份待辦清單"],
- limit:["只查資料，不要下載或付費","先給我看草稿，不要直接寄出",PRIV,"不要新增或修改任何行程","看不懂的地方直接告訴我，不要猜","不要下單購買或付款","日期和數字請標出需要我核對的","安全第一，標出可能的風險","不要要求我貼帳號密碼或證件號碼"],
- sched:["每天早上 7 點","每週一早上 7 點","每週五放學前","每個月 1 號早上","每學期開學前一週"]
+ range:[["國小【年級】","hr sp ad","grade"],["全班【人數】人","hr sp","size"],["時間 20 分鐘","hr sp ad lf","act"],["預算【預算】元以內","hr ad lf","budget"],["只根據我上傳的檔案","hr sp ad","file"],["只看過去 7 天","hr sp ad lf","mail news"],["只看收件匣","hr sp ad lf","mail"],["只看今天和明天的行事曆","hr sp ad lf","cal"],["近三年的中文資料","hr sp ad lf","web"],["不需要特別器材","hr sp","act"],["分成基礎、進階兩個層次","sp","quiz"]],
+ fmt:[["表格呈現","hr sp ad lf",""],["條列 5 點，每點一句話","hr sp ad lf",""],["用 3 行寫重點，再列出截止日期","hr sp ad","file mail cal notice"],["流程表：時間、活動、需要的材料","hr sp ad lf","act"],["附答案和簡單解說","hr sp","quiz"],["給我 3 個不同版本","hr sp ad lf","draft"],["約 300 字，語氣親切","hr ad lf","draft"],["每項附來源網址","hr sp ad lf","web"],["最後附一份待辦清單","hr sp ad lf","plan cal mail"]],
+ limit:[["只查資料，不要下載或付費","hr sp ad lf","web"],["先給我看草稿，不要直接寄出","hr sp ad lf","draft mail"],[PRIV,"hr sp ad",""],["不要新增或修改任何行程","hr sp ad lf","cal"],["看不懂的地方直接告訴我，不要猜","hr sp ad lf",""],["不要下單購買或付款","hr sp ad lf","money"],["日期和數字請標出需要我核對的","hr sp ad lf",""],["安全第一，標出可能的風險","hr sp ad lf","safety"],["不要要求我貼帳號密碼或證件號碼","hr sp ad lf","mail file money"]],
+ sched:[["每天早上 7 點","hr sp ad lf","recurring"],["每週一早上 7 點","hr sp ad lf","recurring"],["每週五放學前","hr sp ad","recurring"],["每天晚上 8 點","hr sp ad lf","recurring"],["每個月 1 號早上","ad lf","recurring"],["每學期開學前一週","hr sp ad","recurring"]]
 };
 /* need: 提醒要先連的東西。subj: 只在選了該科目時出現。 */
 const SC=[
@@ -458,7 +466,7 @@ let q="",flash="",flashUntil=0,tt=0;
 $("roles").innerHTML=ROLES.map(r=>`<button type="button" class="role" data-role="${r.id}" aria-pressed="false" style="--tint:${RX[r.id].tint}"><img src="${IMG[RX[r.id].img]}" alt=""><b>${r.name}</b><span>${RX[r.id].short}</span></button>`).join("");
 $("grades").innerHTML=GRADES.map(g=>`<button type="button" data-grade="${g}" aria-pressed="false">${g}年級</button>`).join("");
 $("subjects").innerHTML=SUBJECTS.map(s=>`<button type="button" data-subj="${s}" aria-pressed="false">${s}</button>`).join("");
-$("parts").innerHTML=PARTS.map(p=>`<div class="part" data-k="${p.k}"><h3><span class="tag" style="background:${p.c}">${p.name}</span><button type="button" class="mini" data-clear="${p.k}">清空</button></h3><p class="hint">${p.hint}</p><textarea id="ta-${p.k}" rows="2" aria-label="${p.name}"></textarea>${CH[p.k]?`<div class="opts" role="group" aria-label="${p.name}的選項">${CH[p.k].map((o,i)=>`<button type="button" data-k="${p.k}" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>`:""}</div>`).join("");
+$("parts").innerHTML=PARTS.map(p=>`<div class="part" data-k="${p.k}"><h3><span class="tag" style="background:${p.c}">${p.name}</span><button type="button" class="mini" data-clear="${p.k}">清空</button></h3><p class="hint">${p.hint}</p><textarea id="ta-${p.k}" rows="2" aria-label="${p.name}"></textarea>${CH[p.k]?`<div class="opts" id="opts-${p.k}" role="group" aria-label="${p.name}的選項"></div><details class="more" id="more-${p.k}"><summary></summary><div class="opts" role="group" aria-label="${p.name}的更多選項"></div></details>`:""}</div>`).join("");
 
 function visibleScenes(){
  if(q.trim()){const w=q.trim().toLowerCase();return SC.map((s,i)=>({s,i})).filter(({s})=>(s.t+s.d+s.g).toLowerCase().includes(w))}
@@ -492,7 +500,55 @@ function renderNeeds(){
  });
  $("fieldsWrap").hidden=!n;
 }
+/* 每個情境「像哪一類事」：用來決定第三階段先顯示哪些選項。
+   grade、size 由情境文字自動判斷（有沒有【年級】【人數】），其他是逐一標好的。 */
+const TG={
+"家長通知單":"draft notice","回覆家長訊息":"draft","班級獎勵與班規":"plan","座位與分組輪替":"plan","班會活動企劃":"act plan","晨間閱讀短文":"web","期末評語範本":"draft","班親會簡報大綱":"draft plan","班級活動企劃":"act plan safety money","整理要回的信":"mail draft recurring","每週一行事曆整理":"cal plan recurring","家庭作業與評量提醒":"notice plan","校外教學專區":"act plan safety notice money","景點背景小故事":"web","拍照問：說明書變步驟":"file","五行「關於我」":"",
+"出題：練習題":"quiz","10 分鐘導入活動":"act","分層學習單":"quiz","找教學素材":"web","評量規準 rubric":"quiz","課堂複習遊戲":"act quiz","一學期教學進度表":"plan","補救教學小課":"act quiz","課堂投影片大綱":"plan","各班進度比對":"plan","開分頁比較教學影片":"web","每週教育新知快報":"web news recurring",
+"作文引導單":"quiz","課文提問設計":"quiz","生活應用題":"quiz","常見迷思整理":"quiz","單字句型與對話":"quiz","英語課堂口說活動":"act","小實驗設計":"act safety","科學觀察紀錄單":"quiz","議題討論與角色扮演":"act","創作主題與步驟":"act","體育課流程":"act safety","資訊課任務卡":"act quiz","情緒與生活技能活動":"act","本土語日常用語":"quiz",
+"公文重點":"file notice","會議紀錄整理":"plan","活動企劃書草稿":"act plan draft safety money","校網活動報導":"draft","全校通知":"draft notice","滿意度問卷":"draft","採購比較表":"web money","每週處室提醒":"cal notice plan recurring","教具三家賣場比價":"web money","會議前一天提醒":"cal notice plan recurring",
+"每天早上的行程簡報":"mail cal plan recurring","一週晚餐菜單與採買":"plan money","週末親子出遊":"act plan safety money","旅行規劃":"act plan safety money web","比價與選購":"web money","運動與作息計畫":"act plan safety","祝福與感謝訊息":"draft","家庭月收支表":"plan","居家收納計畫":"act plan safety","自我進修學習計畫":"plan","聚會籌備清單":"act plan safety money","收藏食譜變採買清單":"plan","收藏貼文變口袋名單":"plan","三家賣場比價":"web money","旅遊專區自動盯變動":"plan web money recurring","長期目標拆步驟":"plan recurring","清掉推銷信":"mail recurring","拍照問：外文菜單":"","拍照問：洗標怎麼洗":"","冰箱剩食變晚餐":"plan","查訂單與到貨":"mail money","餐廳挑選與訂位資料":"web money","每日簡報：天氣加新聞":"cal web news recurring"
+};
+/* 從目前情境判斷它「像哪一類事」；沒選情境就回傳 null */
+function sceneTags(){
+ if(S.scene<0)return null;
+ const s=SC[S.scene],set=new Set((TG[s.t]||"").split(" ").filter(Boolean)),txt=[s.g,s.ra].join(" ");
+ if(/年級/.test(txt))set.add("grade");
+ if(/人數|全班|分組/.test(txt))set.add("size");
+ if(/預算/.test(txt))set.add("budget");
+ if(s.sc)set.add("recurring");
+ return set;
+}
+function chipState(k,i,tags){
+ const c=CH[k][i],roles=c[1].split(" "),need=c[2]?c[2].split(" "):[];
+ if(!roles.includes(S.role))return "off";
+ const cur=resolve(S.b[k]);
+ if(cur&&cur.includes(resolve(c[0])))return "main";   /* 已經選了的一定看得到 */
+ if(!need.length)return "main";
+ if(tags&&need.some(x=>tags.has(x)))return "main";
+ return "more";
+}
+let optsSig="";
+function renderOpts(force){
+ const sig=S.role+"|"+S.scene+"|"+S.subject;
+ if(!force&&sig===optsSig)return;
+ optsSig=sig;
+ const tags=sceneTags();
+ PARTS.forEach(p=>{
+  if(!CH[p.k])return;
+  const main=[],more=[];
+  CH[p.k].forEach((c,i)=>{const st=chipState(p.k,i,tags);if(st==="main")main.push(i);else if(st==="more")more.push(i)});
+  const btn=i=>`<button type="button" data-k="${p.k}" data-i="${i}" aria-pressed="false">${esc(CH[p.k][i][0])}</button>`;
+  $("opts-"+p.k).innerHTML=main.map(btn).join("");
+  $("opts-"+p.k).hidden=!main.length;
+  const d=$("more-"+p.k);
+  d.hidden=!more.length;d.open=false;
+  d.querySelector(".opts").innerHTML=more.map(btn).join("");
+  d.querySelector("summary").textContent=p.k==="sched"&&!main.length?"＋想讓它定時自動做嗎？（選填，"+more.length+" 個時間）":"＋更多選項（"+more.length+"）";
+ });
+}
 function renderParts(){
+ renderOpts();
  renderNeeds();
  PARTS.forEach(p=>{
   const ta=$("ta-"+p.k);
@@ -500,7 +556,7 @@ function renderParts(){
   fit(ta);
   const cur=resolve(S.b[p.k]);
   document.querySelectorAll(`.opts button[data-k="${p.k}"]`).forEach(b=>{
-   const on=!!cur&&cur.includes(resolve(CH[p.k][+b.dataset.i]));
+   const on=!!cur&&cur.includes(resolve(CH[p.k][+b.dataset.i][0]));
    b.setAttribute("aria-pressed",on);b.style.background=on?p.c:"#fff";
   });
  });
@@ -621,7 +677,7 @@ $("parts").addEventListener("click",e=>{
  const c=e.target.closest("[data-clear]");
  if(c){S.b[c.dataset.clear]="";$("ta-"+c.dataset.clear).value="";flashUntil=0;renderParts();renderOut();return}
  const b=e.target.closest(".opts button");if(!b)return;
- F.p3=true;const k=b.dataset.k,chip=resolve(CH[k][+b.dataset.i]),cur=resolve(S.b[k]).trim();
+ F.p3=true;const k=b.dataset.k,chip=resolve(CH[k][+b.dataset.i][0]),cur=resolve(S.b[k]).trim();
  if(k==="sched"){S.b[k]=cur===chip?"":chip}
  else if(cur&&cur.includes(chip)){S.b[k]=cur.replace(chip,"").replace(/；\s*；/g,"；").replace(/^[；\s]+|[；\s]+$/g,"")}
  else{S.b[k]=cur?cur.replace(/[；，。\s]+$/,"")+"；"+chip:chip}
