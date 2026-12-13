@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse 研習：讓 AI 助理幫老師跑腿</title>
-<meta name="claude:search" content="一份 30 張的研習投影片，教國小老師使用 AI 助理：註冊與第一次設定、下指令公式、寫五行「關於我」、五個日常情境（含 Chrome 擴充功能自動開分頁、比價做表格）、台灣版現況、安全守則和延伸資源。奶油色羊毛氈玩偶風格、大字、小絨娃娃插圖、淡入與推移轉場，用方向鍵或空白鍵換頁，N 顯示講者備註。">
+<meta name="claude:search" content="一份 33 張的研習投影片，教國小老師使用 AI 助理：註冊與第一次設定、下指令公式、寫五行「關於我」、五個日常情境（含 Chrome 擴充功能自動開分頁、比價做表格）、台灣版現況、安全守則和延伸資源。奶油色羊毛氈玩偶風格、大字、小絨娃娃插圖、淡入與推移轉場，用方向鍵或空白鍵換頁，N 顯示講者備註。">
 <meta name="description" content="石門國小阿凱老師的 Muse 入門實作研習簡報：帶老師註冊、學會下指令的公式、做出日常情境，並認識使用的安全界線。手機和平板有專門的閱讀版。">
 <meta name="theme-color" content="#FFD9C7">
 <meta name="build-version" content="__BUILD_VERSION__">
@@ -640,7 +640,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 </section>
 
 <section id="builder" lang="zh-Hant" data-transition="push">
-<div class="scene-head rise" style="--i:0"><p class="eyebrow">03 · 指令組合器</p><p class="badge">四種身分・68 個情境</p></div>
+<div class="scene-head rise" style="--i:0"><p class="eyebrow">03 · 指令組合器</p><p class="badge">四種身分・80 個情境</p></div>
 <h2 class="rise" style="--i:1">選身分、挑情境，自動拼好</h2>
 <div class="bld rise" style="--i:2">
 <div class="bldtop"><div class="rl" id="bld-roles"><p>班導師</p><p>科任老師</p><p>行政・處室</p><p>生活日常</p></div><p class="sc" id="bld-sc"></p></div>
@@ -656,7 +656,7 @@ const EX=[
 {r:0,s:"家長通知單",t:["幫我寫給家長的校外教學通知","國小四年級家長，語氣親切，含日期和地點","標題、說明、注意事項、回條，約 300 字","先給我看草稿，不要出現學生姓名"]},
 {r:1,s:"自然・小實驗設計",t:["幫我設計一個水資源的小實驗","國小四年級，學校常備器材，20 分鐘","材料、步驟、預期結果、討論問題","危險步驟要標明替代方案，不用火源"]},
 {r:2,s:"公文重點",t:["讀完我上傳的公文，幫我整理重點","只根據這份檔案","要做什麼、截止日、聯絡人各一行","看不清楚的地方直接說，不要猜"]},
-{r:3,s:"一週晚餐菜單",t:["幫我規劃一週的晚餐和採買清單","4 人份，30 分鐘內完成，預算 1500 元","表格：星期、主菜、配菜，最後附採買清單","不要下單購買，食材不要重複太多天"]}
+{r:3,s:"一週晚餐菜單與採買",t:["幫我規劃一週的晚餐和採買清單","4 人份，30 分鐘內完成，預算 1500 元","表格：星期、主菜、配菜，最後附採買清單","不要下單購買，食材不要重複太多天"]}
 ];
 const sec=document.getElementById("builder"),roles=[...document.querySelectorAll("#bld-roles p")],sc=document.getElementById("bld-sc"),rows=[...document.querySelectorAll("#bld-rows .pr")];
 let ex=0,c=0,was=false;
@@ -789,7 +789,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 <h2 class="rise" style="--i:1">整理要回的信</h2>
 <div class="prompt">
 <div class="pr goal slide" style="--i:2"><p class="lab">目標</p><p class="t">列出近 14 天需要我回覆的信</p></div>
-<div class="pr range slide" style="--i:3"><p class="lab">範圍</p><p class="t">只看收件匣</p></div>
+<div class="pr range slide" style="--i:3"><p class="lab">範圍</p><p class="t">只看收件匣，優先看家長和處室寄來的</p></div>
 <div class="pr fmt slide" style="--i:4"><p class="lab">格式</p><p class="t">依急迫程度排序，每封一句話說明對方要什麼</p></div>
 <div class="pr limit slide" style="--i:5"><p class="lab">限制</p><p class="t">只讀信，不要寄出、刪除或封存</p></div>
 </div>
@@ -803,8 +803,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 <h2 class="rise" style="--i:1">每週一的行事曆整理</h2>
 <div class="prompt">
 <div class="pr goal slide" style="--i:2"><p class="lab">目標</p><p class="t">每週一早上 7 點整理我這週的行事曆</p></div>
-<div class="pr range slide" style="--i:3"><p class="lab">範圍</p><p class="t">包含學校活動和個人約會</p></div>
-<div class="pr fmt slide" style="--i:4"><p class="lab">格式</p><p class="t">列出每天最重要的一件事，用條列傳給我</p></div>
+<div class="pr range slide" style="--i:3"><p class="lab">範圍</p><p class="t">包含學校活動、段考和班級事務，只看接下來 7 天</p></div>
+<div class="pr fmt slide" style="--i:4"><p class="lab">格式</p><p class="t">每天列出最重要的 1 到 3 件事，用條列</p></div>
 <div class="pr limit slide" style="--i:5"><p class="lab">限制</p><p class="t">不要新增或修改任何行程</p></div>
 </div>
 <p class="tip rise" style="--i:7">這就是「定期任務」：交代一次，每週準時做。</p>
