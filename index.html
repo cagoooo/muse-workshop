@@ -299,6 +299,33 @@ section:has(.bgimg)::after{background:linear-gradient(90deg, rgba(252,222,198,.4
 .cover-wrap{translate:calc(var(--px,0) * 9px) calc(var(--py,0) * 6px);}
 #break .bgimg{animation:none; translate:none;}
 @media (prefers-reduced-motion:reduce){.bgimg,.ill{animation:none; translate:none;} .cover-wrap{translate:none;}}
+
+/* ===== 連結與 QR code：立體按鈕（與組合器按鈕同一套語彙） ===== */
+a.lk{display:inline-flex;align-items:center;gap:.35em;position:relative;top:-.04em;margin:0 .12em;padding:.1em .8em .14em;border-radius:999px;color:#fff!important;font-weight:800;text-decoration:none!important;text-shadow:0 .03em 0 rgba(120,30,10,.4);
+ background:linear-gradient(180deg,#FF9575 0%,#EE6C4F 52%,#E0553A 100%);border:.07em solid #C2421F;
+ box-shadow:inset 0 .06em 0 rgba(255,255,255,.55),inset 0 -.12em .2em rgba(160,40,10,.28),0 .13em 0 #A83617,0 .22em 0 rgba(168,54,23,.25),0 .4em .55em rgba(120,60,30,.28);
+ transition:transform .14s cubic-bezier(.2,.8,.3,1.2),box-shadow .14s}
+a.lk::after{content:'\2197';font-size:.8em;line-height:1}
+a.lk:hover{transform:translateY(-.07em);box-shadow:inset 0 .06em 0 rgba(255,255,255,.55),inset 0 -.12em .2em rgba(160,40,10,.28),0 .2em 0 #A83617,0 .3em 0 rgba(168,54,23,.22),0 .6em .8em rgba(120,60,30,.32)}
+a.lk:active{transform:translateY(.13em);box-shadow:inset 0 .06em 0 rgba(255,255,255,.4),0 0 0 #A83617,0 .05em .15em rgba(120,60,30,.3)}
+a.lk.soft{color:#C2421F!important;text-shadow:none;background:linear-gradient(180deg,#FFFFFF 0%,#FFF1E2 100%);border-color:#E8654A;
+ box-shadow:inset 0 .06em 0 #fff,inset 0 -.1em .2em rgba(232,101,74,.14),0 .13em 0 #C2421F,0 .22em 0 rgba(194,66,31,.2),0 .4em .55em rgba(120,60,30,.2)}
+a.lk.soft::after{color:#E8654A}
+a.lk.soft:hover{box-shadow:inset 0 .06em 0 #fff,inset 0 -.1em .2em rgba(232,101,74,.14),0 .2em 0 #C2421F,0 .3em 0 rgba(194,66,31,.18),0 .6em .8em rgba(120,60,30,.26)}
+a.lk.soft:active{box-shadow:inset 0 .06em 0 #fff,0 0 0 #C2421F,0 .05em .15em rgba(120,60,30,.25)}
+.tbl a.lk{font-size:.92em;margin:.08em 0}
+.credit a.lk{font-size:.95em;margin:0 .2em}
+a.lk:focus-visible,a.qrtile:focus-visible{outline:4px solid #2D7FF9;outline-offset:4px}
+#stage #builder>.qrtile{position:absolute;right:128px;bottom:30px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 12px 10px;color:#4A3426;text-decoration:none;
+ background:linear-gradient(180deg,#FFFFFF 0%,#FFF1E2 100%);border:3px solid #E8654A;border-radius:28px;
+ box-shadow:inset 0 3px 0 #fff,0 7px 0 #C2421F,0 10px 0 rgba(194,66,31,.25),0 22px 30px rgba(120,60,30,.28);
+ transition:transform .16s cubic-bezier(.2,.8,.3,1.2),box-shadow .16s}
+.qrtile svg{width:150px;height:150px;display:block;border-radius:14px;box-shadow:inset 0 0 0 2px #F0D9BE}
+.qrtile b{font:800 21px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#C2421F;letter-spacing:1px}
+#stage #builder>.qrtile:hover{transform:translateY(-4px);box-shadow:inset 0 3px 0 #fff,0 11px 0 #C2421F,0 14px 0 rgba(194,66,31,.2),0 32px 40px rgba(120,60,30,.32)}
+#stage #builder>.qrtile:active{transform:translateY(6px);box-shadow:inset 0 3px 0 #fff,0 0 0 #C2421F,0 3px 8px rgba(120,60,30,.3)}
+#builder .tip{margin-right:300px}
+@media (prefers-reduced-motion:reduce){a.lk,#stage #builder>.qrtile{transition:none}}
 </style><style id="reader-css">
 /* ===== 手機／平板閱讀版（直向或窄螢幕自動切換；按 R 或左上角按鈕可切換）===== */
 html.reader-on{height:auto;overflow:auto;background:#FBF3E4}
@@ -311,7 +338,16 @@ html.reader-on #reader{display:block}
 #reader *{box-sizing:border-box}
 #reader h2,#reader h3{font-family:Huninn,"Noto Sans TC","PingFang TC",sans-serif;font-weight:400;margin:0;color:#4A3426}
 #reader p{margin:0}
-#reader a{color:#C2421F;font-weight:700;text-underline-offset:3px;word-break:break-all}
+#reader a{display:inline-block;margin:2px 0;padding:3px 14px 5px;border-radius:999px;color:#fff;font-weight:800;text-decoration:none;word-break:break-all;line-height:1.45;text-shadow:0 1px 0 rgba(120,30,10,.4);
+ background:linear-gradient(180deg,#FF9575 0%,#EE6C4F 52%,#E0553A 100%);border:2px solid #C2421F;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(160,40,10,.28),0 4px 0 #A83617,0 6px 0 rgba(168,54,23,.25),0 10px 14px rgba(120,60,30,.25);
+ transition:transform .14s cubic-bezier(.2,.8,.3,1.2),box-shadow .14s}
+#reader a::after{content:' \2197';font-size:.85em}
+#reader a:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 #A83617,0 2px 5px rgba(120,60,30,.3)}
+#reader .r-row a{color:#C2421F;text-shadow:none;background:linear-gradient(180deg,#fff,#FFF1E2);border-color:#E8654A;
+ box-shadow:inset 0 2px 0 #fff,0 4px 0 #C2421F,0 6px 0 rgba(194,66,31,.2),0 10px 14px rgba(120,60,30,.18)}
+#reader a:focus-visible{outline:3px solid #2D7FF9;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#reader a{transition:none}}
 .rd-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
  background:rgba(251,243,228,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:3px dashed #E3CBA5}
 .rd-top img{width:56px;height:56px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 #E3CBA5,0 8px 14px rgba(120,80,40,.18);flex:none;background:#FFE3C8}
@@ -702,8 +738,9 @@ else if(c>=8){ex=(ex+1)%EX.length;c=0;put(ex)}
 })();
 </script>
 </div>
+<a class="qrtile rise" style="--i:4" href="https://cagoooo.github.io/muse-workshop/builder/" target="_blank" rel="noopener" aria-label="掃描或點一下，開啟 Muse 指令組合器"><svg viewBox="-4 -4 41 41" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="掃描開啟 Muse 指令組合器" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path fill="#2B1D14" d="M0 0h7v1h-7zM8 0h4v1h-4zM14 0h1v1h-1zM18 0h1v1h-1zM21 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h2v1h-2zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h2v1h-2zM21 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h4v1h-4zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h11v1h-11zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM16 5h2v1h-2zM20 5h3v1h-3zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM11 7h2v1h-2zM14 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h1v1h-1zM14 8h2v1h-2zM18 8h2v1h-2zM24 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1zM15 9h2v1h-2zM19 9h2v1h-2zM23 9h2v1h-2zM26 9h1v1h-1zM29 9h1v1h-1zM31 9h2v1h-2zM2 10h1v1h-1zM4 10h4v1h-4zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h5v1h-5zM23 10h1v1h-1zM25 10h2v1h-2zM29 10h2v1h-2zM32 10h1v1h-1zM0 11h2v1h-2zM3 11h3v1h-3zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM22 11h3v1h-3zM27 11h3v1h-3zM31 11h2v1h-2zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM11 12h1v1h-1zM13 12h6v1h-6zM20 12h1v1h-1zM24 12h3v1h-3zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM10 13h5v1h-5zM16 13h3v1h-3zM20 13h5v1h-5zM26 13h2v1h-2zM31 13h2v1h-2zM0 14h3v1h-3zM6 14h3v1h-3zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM0 15h3v1h-3zM4 15h2v1h-2zM9 15h1v1h-1zM11 15h6v1h-6zM19 15h2v1h-2zM22 15h1v1h-1zM25 15h5v1h-5zM1 16h1v1h-1zM3 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM13 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h1v1h-1zM31 16h1v1h-1zM0 17h2v1h-2zM3 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h5v1h-5zM19 17h2v1h-2zM23 17h2v1h-2zM26 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM1 18h2v1h-2zM6 18h3v1h-3zM10 18h2v1h-2zM13 18h3v1h-3zM19 18h2v1h-2zM22 18h2v1h-2zM27 18h1v1h-1zM29 18h2v1h-2zM32 18h1v1h-1zM1 19h4v1h-4zM7 19h2v1h-2zM10 19h4v1h-4zM16 19h2v1h-2zM20 19h1v1h-1zM23 19h4v1h-4zM28 19h2v1h-2zM31 19h2v1h-2zM1 20h2v1h-2zM4 20h1v1h-1zM6 20h3v1h-3zM10 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h3v1h-3zM26 20h2v1h-2zM32 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h2v1h-2zM26 21h2v1h-2zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h2v1h-2zM3 22h1v1h-1zM5 22h2v1h-2zM9 22h1v1h-1zM11 22h3v1h-3zM15 22h1v1h-1zM17 22h3v1h-3zM23 22h1v1h-1zM25 22h4v1h-4zM32 22h1v1h-1zM2 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM18 23h1v1h-1zM24 23h3v1h-3zM28 23h2v1h-2zM0 24h7v1h-7zM8 24h3v1h-3zM12 24h2v1h-2zM15 24h2v1h-2zM19 24h1v1h-1zM23 24h6v1h-6zM31 24h2v1h-2zM8 25h1v1h-1zM12 25h2v1h-2zM15 25h2v1h-2zM19 25h3v1h-3zM24 25h1v1h-1zM28 25h1v1h-1zM31 25h2v1h-2zM0 26h7v1h-7zM8 26h1v1h-1zM11 26h3v1h-3zM15 26h1v1h-1zM17 26h3v1h-3zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h3v1h-3zM32 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h4v1h-4zM18 27h1v1h-1zM22 27h3v1h-3zM28 27h2v1h-2zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h2v1h-2zM14 28h1v1h-1zM16 28h3v1h-3zM20 28h9v1h-9zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM12 29h3v1h-3zM16 29h3v1h-3zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM13 30h2v1h-2zM16 30h1v1h-1zM20 30h1v1h-1zM23 30h3v1h-3zM27 30h2v1h-2zM31 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h5v1h-5zM18 31h3v1h-3zM22 31h3v1h-3zM27 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h2v1h-2zM27 32h3v1h-3zM32 32h1v1h-1z"/></svg><b>手機掃一掃</b></a>
 <div style="flex:1"></div>
-<p class="tip rise" style="--i:3">自己點點看：打開 <a href="https://cagoooo.github.io/muse-workshop/builder/" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">Muse 指令組合器</a>，選身分、挑情境，改幾個字就能複製。</p>
+<p class="tip rise" style="--i:3">自己點點看：打開 <a href="https://cagoooo.github.io/muse-workshop/builder/" target="_blank" rel="noopener" class="lk">Muse 指令組合器</a>，挑情境、改幾個字就能複製。</p>
 <iframe class="emb" data-src="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;&lt;body&gt;
 &lt;style&gt;
 *{box-sizing:border-box}
@@ -862,7 +899,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 <div class="pr fmt slide" style="--i:3"><p class="lab">自動開分頁</p><p class="t">它自己開分頁查資料，全放進獨立的分頁群組</p></div>
 <div class="pr limit slide" style="--i:4"><p class="lab">隨時喊停</p><p class="t">點一下頁面、按 Esc，或把分頁拖出群組，它就停</p></div>
 </div>
-<p class="tip rise" style="--i:6">要 Chrome 137 版以上，並登入 Muse 帳號。<a href="https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">商店連結</a></p>
+<p class="tip rise" style="--i:6">要 Chrome 137 版以上，並登入 Muse 帳號。<a href="https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd" target="_blank" rel="noopener" class="lk">商店連結</a></p>
 <aside>這是電腦版最好用的功能：Muse 住在 Chrome 側邊欄，在任何網頁都能下指令，它會自己開分頁查資料、比對，並把它開的分頁放進獨立的分頁群組，只在那些分頁裡操作。建議現場示範：打開 Chrome，按 Alt+Shift+C，叫它查一個主題，讓老師看到分頁自己一個一個開。先請老師確認 Chrome 版本（網址列輸入 chrome://settings/help，要 137 以上）。Meta 說明它看不到已儲存的密碼、瀏覽紀錄和 Chrome 設定，但因為用的是老師自己的 Chrome，研習時還是請先關掉行政系統、網路銀行的分頁。待確認：多篇報導寫的首批市場以美國、加拿大為主，台灣是否一定能裝，請研習前用學校電腦試裝一次。資料來源：Digital Trends、tbreak 等 2026 年 11 月報導，以及 Chrome 線上應用程式商店頁面。</aside>
 </section>
 
@@ -1044,11 +1081,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 <h2 class="rise" style="--i:1">回去還想再學，看這裡</h2>
 <table class="tbl rise" style="--i:2">
 <tr><th style="width:46%">資源</th><th>在哪裡</th></tr>
-<tr><td>iPhone 裝 Muse 的五個生活用法（3cTim哥）</td><td><a href="https://youtu.be/0FCwtH--L1M" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">youtu.be/0FCwtH--L1M</a></td></tr>
-<tr><td>8 分鐘看懂 Muse（雷小蒙說 AI）</td><td><a href="https://youtu.be/QL_moshjfJY" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">youtu.be/QL_moshjfJY</a></td></tr>
-<tr><td>《超級 AI 個體》AI Agent 免費體驗課</td><td><a href="https://ai.lifehacker.tw/course/" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">ai.lifehacker.tw/course</a></td></tr>
-<tr><td>雷蒙〈AI Agent 搬家教學〉</td><td><a href="https://raymondhouch.com/lifehacker/digital-workflow/claude-code-codex-migration/" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">raymondhouch.com 的搬家教學文</a></td></tr>
-<tr><td>AI Agent 系列電子報（免費訂閱）</td><td><a href="https://lifehacker.kit.com/ai-agent" target="_blank" rel="noopener" style="color:#C2421F;font-weight:700">lifehacker.kit.com/ai-agent</a></td></tr>
+<tr><td>iPhone 裝 Muse 的五個生活用法（3cTim哥）</td><td><a href="https://youtu.be/0FCwtH--L1M" target="_blank" rel="noopener" class="lk soft">youtu.be/0FCwtH--L1M</a></td></tr>
+<tr><td>8 分鐘看懂 Muse（雷小蒙說 AI）</td><td><a href="https://youtu.be/QL_moshjfJY" target="_blank" rel="noopener" class="lk soft">youtu.be/QL_moshjfJY</a></td></tr>
+<tr><td>《超級 AI 個體》AI Agent 免費體驗課</td><td><a href="https://ai.lifehacker.tw/course/" target="_blank" rel="noopener" class="lk soft">ai.lifehacker.tw/course</a></td></tr>
+<tr><td>雷蒙〈AI Agent 搬家教學〉</td><td><a href="https://raymondhouch.com/lifehacker/digital-workflow/claude-code-codex-migration/" target="_blank" rel="noopener" class="lk soft">raymondhouch.com 的搬家教學文</a></td></tr>
+<tr><td>AI Agent 系列電子報（免費訂閱）</td><td><a href="https://lifehacker.kit.com/ai-agent" target="_blank" rel="noopener" class="lk soft">lifehacker.kit.com/ai-agent</a></td></tr>
 </table>
 <p class="tip rise" style="--i:4">三分鐘回家作業：寫五行「關於我」，同一份交給 Muse 和 ChatGPT，看誰比較懂你。</p>
 <aside>第一列是另一位作者 12 月 10 日的生活用法影片；其餘是雷小蒙影片說明欄提到的資源，由影片作者提供，內容和課程我沒有逐一審閱，請老師自行評估。回家作業來自影片結尾。資料來源：雷小蒙說 AI《Meta Muse 是什麼？已經有 ChatGPT 還需要它嗎？》（YouTube，2026 年 12 月，https://youtu.be/QL_moshjfJY ），影片內容轉述自由時報、經濟日報、科技新報等報導；影片裡的數字我沒有獨立查證，對外引用請註明出處。</aside>
@@ -1075,7 +1112,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0D1029}
 <p class="eyebrow rise" style="--i:0">問答時間</p>
 <h1 class="rise" style="--i:1">謝謝大家</h1>
 <p class="lead rise" style="--i:2">回去後有問題，可以 LINE 私訊，<br>或到教務處找阿凱老師。</p>
-<p class="credit rise" style="--i:3">Made with ❤️ by <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p>
+<p class="credit rise" style="--i:3">Made with ❤️ by <a class="lk soft" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p>
 </div>
 <aside>提醒老師研習簽到。</aside>
 </section>
@@ -1166,7 +1203,7 @@ window.__deck={show:show,cur:()=>i,count:S.length};
 
   function conv(el) {
     var t = el.tagName.toUpperCase(), c = el.classList;
-    if (t === 'ASIDE' || t === 'IFRAME' || t === 'SCRIPT' || t === 'STYLE' || c.contains('bgimg') || c.contains('bld') || c.contains('plus')) return '';
+    if (t === 'ASIDE' || t === 'IFRAME' || t === 'SCRIPT' || t === 'STYLE' || c.contains('bgimg') || c.contains('bld') || c.contains('plus') || c.contains('qrtile')) return '';
     if (t === 'IMG') return c.contains('ill') ? '<img class="r-ill" src="' + esc(el.getAttribute('src') || '') + '" alt="" loading="lazy">' : '';
     if (c.contains('eyebrow')) return '<p class="r-eyebrow">' + inl(el) + '</p>';
     if (c.contains('badge')) return '<span class="r-badge">' + inl(el) + '</span>';
