@@ -58,9 +58,12 @@
       '#sw-update-bar .sw-msg b{font:400 18px Huninn,"Noto Sans TC",sans-serif;letter-spacing:.5px}' +
       '#sw-update-bar .sw-msg small{font-size:14px;color:#7A6252}' +
       '#sw-update-bar button{cursor:pointer;font:700 16px "Noto Sans TC",sans-serif;border:0}' +
-      '#sw-go{background:#E8654A;color:#fff;padding:10px 18px;min-height:44px;border-radius:16px;box-shadow:0 4px 0 #C2421F;transition:transform .08s,box-shadow .08s}' +
-      '#sw-go:active{transform:translateY(3px);box-shadow:0 1px 0 #C2421F}' +
-      '#sw-x{background:transparent;color:#7A6252;width:44px;height:44px;font-size:18px;border-radius:50%}' +
+      '#sw-update-bar #sw-go{background:linear-gradient(180deg,#FF9575 0%,#EE6C4F 52%,#E0553A 100%);color:#fff;text-shadow:0 1px 0 rgba(120,30,10,.4);padding:10px 22px;min-height:46px;border-radius:999px;border:2px solid #C2421F;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(160,40,10,.28),0 5px 0 #A83617,0 8px 0 rgba(168,54,23,.25),0 14px 20px rgba(120,60,30,.28);transition:transform .14s cubic-bezier(.2,.8,.3,1.2),box-shadow .14s}' +
+      '#sw-update-bar #sw-go:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(160,40,10,.28),0 7px 0 #A83617,0 10px 0 rgba(168,54,23,.22),0 20px 26px rgba(120,60,30,.32)}' +
+      '#sw-update-bar #sw-go:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 #A83617,0 2px 6px rgba(120,60,30,.3)}' +
+      '#sw-update-bar #sw-x{background:linear-gradient(180deg,#FFFFFF,#FFEBD8);color:#7A6252;width:44px;height:44px;font-size:18px;border-radius:50%;border:2px solid #E8654A;box-shadow:inset 0 2px 0 #fff,0 4px 0 #C2421F,0 7px 10px rgba(120,60,30,.2);transition:transform .14s cubic-bezier(.2,.8,.3,1.2),box-shadow .14s}' +
+      '#sw-update-bar #sw-x:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 #fff,0 6px 0 #C2421F,0 12px 16px rgba(120,60,30,.26)}' +
+      '#sw-update-bar #sw-x:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff,0 0 0 #C2421F,0 2px 4px rgba(120,60,30,.25)}' +
       '#sw-go:focus-visible,#sw-x:focus-visible{outline:3px solid #2D7FF9;outline-offset:2px}' +
       '@keyframes sw-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}' +
       '@media(max-width:560px){#sw-update-bar{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));transform:none;width:auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ico msg x" "go go go";gap:8px 10px;animation:none}' +
