@@ -9,7 +9,7 @@
 
 | 路徑 | 說明 |
 |---|---|
-| `index.html` | 研習簡報（33 張，單檔，圖片內嵌） |
+| `index.html` | 研習簡報（34 張，單檔，圖片內嵌） |
 | `builder/index.html` | Muse 指令組合器（單檔，80 個情境） |
 | `sw.js`、`sw-register.js`、`version.json` | Service Worker 與「有新版本」提示（簡報與組合器各一套，作用範圍分開） |
 | `.github/workflows/deploy.yml` | 推到 `main` 自動部署到 GitHub Pages，並把 `__BUILD_VERSION__` 蓋成「提交時間＋提交雜湊」 |
