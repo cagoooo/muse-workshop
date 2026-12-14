@@ -127,7 +127,7 @@ iframe.emb[style*="width:1920px"]{display:none;}
 .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:56px;}
 .card{background:var(--card); border:3px solid var(--line); border-radius:32px; padding:48px;}
 .card h3{color:var(--ink);}
-.card x-icon, .card .ico{display:block; width:72px; height:72px; color:var(--coral-d); margin-bottom:24px;}
+.card x-icon, .card .ico{display:block; width:96px; height:96px; color:var(--coral-d); margin-bottom:20px;}
 
 /* compare */
 .compare{display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:56px; flex:1;}
@@ -201,7 +201,7 @@ iframe.emb[style*="width:1920px"]{display:none;}
 .rule{background:var(--card); border:3px solid var(--line); border-radius:28px; padding:36px;}
 .rule.warn{border-color:var(--coral-d); border-width:4px;}
 .rule .row{display:flex; flex-direction:row; align-items:center; gap:20px;}
-.rule x-icon, .rule .ico{display:block; flex:none; width:56px; height:56px; color:var(--coral-d);}
+.rule x-icon, .rule .ico{display:block; flex:none; width:72px; height:72px; color:var(--coral-d);}
 .rule h3{font-size:44px; color:var(--ink);}
 .rule .body{margin-top:12px;}
 
@@ -381,17 +381,17 @@ html.reader-on p,html.reader-on li,html.reader-on small,html.reader-on span{text
 @media (max-width:560px){.rd-sch{display:block;margin-top:4px}.rd-dot{display:none}}
 
 /* ===== 指令組合器小圖示：每一頁都在，隨時可以跳過去 ===== */
-#bld-fab{position:fixed;z-index:45;left:22px;top:22px;display:flex;align-items:center;height:58px;min-width:58px;border-radius:999px;background:#FFFDF8;border:3px solid #E3CBA5;box-shadow:0 5px 0 #E3CBA5,0 12px 22px rgba(120,80,40,.18);text-decoration:none;color:#4A3426;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .2s}
-#bld-fab svg{width:52px;height:52px;flex:none;display:block}
-#bld-fab .t{max-width:0;opacity:0;white-space:nowrap;font:700 17px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:max-width .25s,opacity .2s,padding .25s}
+#bld-fab{position:fixed;z-index:45;left:22px;top:22px;display:flex;align-items:center;height:92px;min-width:92px;border-radius:999px;background:#FFFDF8;border:3px solid #E3CBA5;box-shadow:0 5px 0 #E3CBA5,0 12px 22px rgba(120,80,40,.18);text-decoration:none;color:#4A3426;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .2s}
+#bld-fab svg{width:84px;height:84px;flex:none;display:block}
+#bld-fab .t{max-width:0;opacity:0;white-space:nowrap;font:700 24px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:max-width .25s,opacity .2s,padding .25s}
 #bld-fab:hover,#bld-fab:focus-visible,#bld-fab.peek{border-color:#E8654A}
-#bld-fab:hover .t,#bld-fab:focus-visible .t,#bld-fab.peek .t{max-width:170px;opacity:1;padding-right:18px}
+#bld-fab:hover .t,#bld-fab:focus-visible .t,#bld-fab.peek .t{max-width:240px;opacity:1;padding-right:18px}
 #bld-fab:hover{transform:translateY(-2px)}
 #bld-fab:active{transform:translateY(3px);box-shadow:0 1px 0 #E3CBA5}
 #bld-fab:focus-visible{outline:3px solid #2D7FF9;outline-offset:3px}
-html:not(.reader-on) .rd-fab{left:96px;top:30px}
-html.reader-on #bld-fab{left:auto;top:auto;right:14px;bottom:max(18px,env(safe-area-inset-bottom));height:54px;min-width:54px}
-html.reader-on #bld-fab svg{width:48px;height:48px}
+html:not(.reader-on) .rd-fab{left:132px;top:36px}
+html.reader-on #bld-fab{left:auto;top:auto;right:14px;bottom:max(18px,env(safe-area-inset-bottom));height:66px;min-width:66px}
+html.reader-on #bld-fab svg{width:60px;height:60px}
 @media print{#bld-fab{display:none}}
 @media (prefers-reduced-motion:reduce){#bld-fab,#bld-fab .t{transition:none}}
 </style>
