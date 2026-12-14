@@ -327,18 +327,12 @@ a.lk:focus-visible,a.qrtile:focus-visible{outline:4px solid #2D7FF9;outline-offs
 #builder .tip{margin-right:300px}
 @media (prefers-reduced-motion:reduce){a.lk,#stage #builder>.qrtile{transition:none}}
 
-/* ===== 標題立體字（title3d）：一層層往右下疊出厚度，再加柔和落影 ===== */
+/* ===== 標題立體字（title3d v2）：乾淨的兩層硬陰影，像貼紙浮起來 ===== */
 h1,h2,.huge{
- text-shadow:
-  .012em .012em 0 #F4A48F,.024em .024em 0 #F08F76,.036em .036em 0 #EC7B60,.048em .048em 0 #E8654A,
-  .06em .06em 0 #D9573C,.072em .072em 0 #C94A2D,.084em .084em 0 #A83617,
-  .11em .17em .18em rgba(120,60,30,.30),.18em .3em .4em rgba(120,60,30,.16);
+ text-shadow:.03em .04em 0 #E8654A,.06em .085em 0 #F6C3B2,.08em .15em .14em rgba(120,60,30,.14);
 }
 .secno{
- text-shadow:
-  .01em .01em 0 #F4A48F,.02em .02em 0 #EE8068,.03em .03em 0 #E8654A,.04em .04em 0 #D9573C,
-  .05em .05em 0 #C94A2D,.06em .06em 0 #B83F23,.07em .07em 0 #A83617,
-  .1em .16em .14em rgba(120,60,30,.30),.16em .26em .3em rgba(120,60,30,.16);
+ text-shadow:.02em .03em 0 #C2421F,.045em .06em 0 #E8654A,.07em .1em 0 #F6C3B2,.09em .16em .16em rgba(120,60,30,.16);
 }
 @media print{h1,h2,.huge,.secno{text-shadow:none}}
 </style><style id="reader-css">
@@ -444,8 +438,8 @@ html.reader-on #reader{display:block}
 html.reader-on p,html.reader-on li,html.reader-on small,html.reader-on span{text-wrap:pretty}
 @media (max-width:560px){.rd-sch{display:block;margin-top:4px}.rd-dot{display:none}}
 
-/* 標題立體字（閱讀版：厚度縮小） */
-.r-h1,.r-h2{text-shadow:1px 1px 0 #F08F76,2px 2px 0 #E8654A,3px 3px 0 #D9573C,4px 4px 0 #BE4326,5px 6px 8px rgba(120,60,30,.28)}
+/* 標題立體字（閱讀版：兩層硬陰影） */
+.r-h1,.r-h2{text-shadow:1px 1.5px 0 #E8654A,2.5px 3px 0 #F6C3B2}
 
 /* ===== 指令組合器按鈕：每一頁都在，立體、有層次、一眼看得到 ===== */
 #bld-fab{position:fixed;z-index:45;left:16px;top:16px;scale:var(--k,1);transform-origin:left top;display:flex;align-items:center;height:92px;min-width:92px;border-radius:999px;
