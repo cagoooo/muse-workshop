@@ -289,6 +289,16 @@ section:has(.bgimg)::after{background:linear-gradient(90deg, rgba(252,222,198,.4
 #five .tip{margin-top:24px;}
 #compare .side ul{font-size:36px;margin-top:20px;}
 #compare .side{padding:44px 56px;}
+
+/* ===== 景深動態：進場推近（Ken Burns）＋ 插圖呼吸浮動 ＋ 滑鼠視差（參考 PaGamO 簡報） ===== */
+@keyframes kbIn{from{transform:scale(1.2) translate(2.6%,-1.4%);} to{transform:scale(1.05) translate(0,0);}}
+@keyframes kbDrift{from{transform:scale(1.05);} to{transform:scale(1.1);}}
+@keyframes illFloat{from{transform:scale(1) translateY(0);} to{transform:scale(1.045) translateY(-12px);}}
+.bgimg{animation:kbIn 9s cubic-bezier(.16,.7,.2,1) both, kbDrift 24s ease-in-out 9s infinite alternate; translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -16px);}
+.ill{animation:pop 800ms cubic-bezier(.16,.8,.24,1) 500ms both, illFloat 9s ease-in-out 1.4s infinite alternate; translate:calc(var(--px,0) * 16px) calc(var(--py,0) * 10px);}
+.cover-wrap{translate:calc(var(--px,0) * 9px) calc(var(--py,0) * 6px);}
+#break .bgimg{animation:none; translate:none;}
+@media (prefers-reduced-motion:reduce){.bgimg,.ill{animation:none; translate:none;} .cover-wrap{translate:none;}}
 </style><style id="reader-css">
 /* ===== 手機／平板閱讀版（直向或窄螢幕自動切換；按 R 或左上角按鈕可切換）===== */
 html.reader-on{height:auto;overflow:auto;background:#FBF3E4}
@@ -1092,6 +1102,19 @@ addEventListener('touchend',e=>{if(tx===null)return;if(document.documentElement.
 addEventListener('resize',fit);fit();
 const h=parseInt(location.hash.slice(1));show(h>0?h-1:0);
 window.__deck={show:show,cur:()=>i,count:S.length};
+})();
+</script>
+<script>
+/* 滑鼠視差：背景、插圖、標題三層以不同幅度反向移動，產生景深；觸控裝置與「減少動態」自動關閉 */
+(function(){
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var st=document.getElementById('stage'),root=document.documentElement;if(!st)return;
+ var tx=0,ty=0,cx=0,cy=0,raf=0;
+ function tick(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;st.style.setProperty('--px',cx.toFixed(3));st.style.setProperty('--py',cy.toFixed(3));
+  raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0;}
+ addEventListener('pointermove',function(e){if(root.classList.contains('reader-on'))return;
+  tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
+ document.addEventListener('mouseleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick);});
 })();
 </script>
 <a id="bld-fab" href="builder/" target="_blank" rel="noopener noreferrer" title="Muse 指令組合器（新分頁開啟）" aria-label="開啟 Muse 指令組合器（新分頁）"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#FFF1E6"/><rect x="10" y="10" width="14" height="14" rx="4.5" fill="#FFD66B"/><rect x="28" y="10" width="14" height="14" rx="4.5" fill="#9ADBC9"/><rect x="10" y="28" width="14" height="14" rx="4.5" fill="#FFAE91"/><rect x="28" y="28" width="14" height="14" rx="4.5" fill="#C9BCFF"/><circle cx="17" cy="17" r="1.6" fill="#4A3426"/><circle cx="35" cy="17" r="1.6" fill="#4A3426"/></svg><span class="t">指令組合器</span></a><script>(function(){var f=document.getElementById("bld-fab");if(!f)return;f.classList.add("peek");setTimeout(function(){f.classList.remove("peek")},4500)})();</script>
