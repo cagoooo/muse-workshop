@@ -29,7 +29,7 @@ jobs:
           cp index.html sw.js sw-register.js manifest.webmanifest version.json _site/
           cp favicon.svg favicon.ico apple-touch-icon.png og-image.jpg _site/
           cp icon-192.png icon-512.png icon-192-maskable.png icon-512-maskable.png _site/
-          cp builder/index.html builder/sw.js builder/sw-register.js builder/manifest.webmanifest builder/version.json _site/builder/
+          cp builder/index.html builder/sw.js builder/sw-register.js builder/install.js builder/manifest.webmanifest builder/version.json _site/builder/
           cp builder/favicon.svg builder/og-image.jpg _site/builder/
 
       - name: Stamp version 🔖

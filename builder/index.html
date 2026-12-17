@@ -8,6 +8,7 @@
 <meta name="description" content="給國小老師用的 Muse 指令組合器：選班導師、科任、行政或生活日常，挑一個情境，目標、範圍、格式、限制四塊積木自動帶入，改幾個字就能一鍵複製。">
 <meta name="theme-color" content="#FFD9C7">
 <meta name="build-version" content="__BUILD_VERSION__">
+<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__mbip=e})</script>
 <link rel="icon" href="../favicon.ico?v=__BUILD_VERSION__" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=__BUILD_VERSION__">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=__BUILD_VERSION__">
@@ -719,5 +720,6 @@ renderAll();
 if(e&&v&&v.indexOf('__')!==0){var d=v.split('-')[0];e.textContent='版本 '+d+'・'+(v.split('-').pop());e.hidden=false}})();
 </script>
 <script src="sw-register.js?v=__BUILD_VERSION__" defer></script>
+<script src="install.js?v=__BUILD_VERSION__" defer></script>
 </body>
 </html>

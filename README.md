@@ -16,4 +16,6 @@
 
 版本提示預覽：網址後面加 `?swdemo=1`。
 
+「加到手機主畫面」（`builder/install.js`）：Android 與電腦 Chrome 直接跳系統安裝視窗；iPhone 與 LINE 內建瀏覽器改顯示圖文步驟。預覽各情況：網址後面加 `?installdemo=ios`、`android`、`line`、`desktop`。
+
 Made with ❤️ by [阿凱老師](https://cagoooo.github.io/Akai/)

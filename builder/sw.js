@@ -7,7 +7,7 @@ const CACHE = PREFIX + BUILD_VERSION;
 const CDN_CACHE = 'muse-cdn'; // 字型：跨版本保留，換版不清掉
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const V = '?v=' + BUILD_VERSION;
-const PRECACHE = ["./", "sw-register.js?v={V}", "favicon.svg", "manifest.webmanifest"].map((u) => u.replace('{V}', V));
+const PRECACHE = ["./", "sw-register.js?v={V}", "install.js?v={V}", "favicon.svg", "manifest.webmanifest"].map((u) => u.replace('{V}', V));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
