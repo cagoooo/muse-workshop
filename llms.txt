@@ -1,0 +1,14 @@
+# Meta Muse 教師研習簡報與指令組合器
+
+> 桃園市龍潭區石門國民小學阿凱老師製作的繁體中文研習教材，供教師學習寫提示詞與安排 AI 助理的工作，非 Meta 官方產品
+
+## 研習教材
+
+- [Muse AI 教師研習簡報](https://cagoooo.github.io/muse-workshop/) — 34 張投影片，含指令撰寫、教學行政實作和安全界線，另有手機閱讀版
+- [Muse 指令組合器](https://cagoooo.github.io/muse-workshop/builder/) — 80 個情境，涵蓋班導師、科任、行政與生活日常，可免費編輯、複製與儲存提示詞，工具本身不會將指令送給 Muse
+
+## 延伸資料
+
+- [Muse 教學文章](https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/) — 目標、範圍、格式、限制四段指令示例
+- [Muse 工具卡](https://cagoooo.github.io/Akai/tool/155/) — 教材介紹與使用入口
+- [石門國小 Muse 研習影片](https://www.youtube.com/watch?v=BM9z1edWZiE) — 指令組合器示範從 46:24 開始
