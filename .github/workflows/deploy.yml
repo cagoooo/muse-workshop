@@ -26,7 +26,7 @@ jobs:
       - name: Assemble site 📦
         run: |
           mkdir -p _site/builder
-          cp index.html sitemap.xml llms.txt sw.js sw-register.js manifest.webmanifest version.json _site/
+          cp index.html sitemap.xml llms.txt googledb834a18ffe8f948.html sw.js sw-register.js manifest.webmanifest version.json _site/
           cp favicon.svg favicon.ico apple-touch-icon.png og-image.jpg _site/
           cp icon-192.png icon-512.png icon-192-maskable.png icon-512-maskable.png _site/
           cp builder/index.html builder/sw.js builder/sw-register.js builder/install.js builder/manifest.webmanifest builder/version.json _site/builder/
