@@ -31,6 +31,8 @@ jobs:
           cp icon-192.png icon-512.png icon-192-maskable.png icon-512-maskable.png _site/
           cp builder/index.html builder/sw.js builder/sw-register.js builder/install.js builder/manifest.webmanifest builder/version.json _site/builder/
           cp builder/favicon.svg builder/og-image.jpg _site/builder/
+          cp -r assets _site/assets
+          cp -r builder/assets _site/builder/assets
 
       - name: Stamp version 🔖
         # 版本號用「提交時間＋提交雜湊」：同一個提交重跑部署，版本不變，不會被誤判成新版而一再提示更新
